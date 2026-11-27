@@ -8,7 +8,14 @@ import { readState, writeState } from "./lib/state";
 
 export const config: SwellConfig = {
   description: "Every hour: compare the stock of every linked item and look for Square sales, whether or not a notice came",
-  cron: { schedule: "0 * * * *" },
+  cron: {
+    schedule: "0 * * * *",
+    // Skipped without an access token, or while both stock and sales sync are off
+    conditions: {
+      $settings: { connection: { access_token: { $empty: false } } },
+      $or: [{ $settings: { inventory: { enabled: true } } }, { $settings: { sales: { enabled: true } } }],
+    },
+  },
 };
 
 /** Each sweep, so once an hour: Square switches a subscription off when its notices keep failing */
