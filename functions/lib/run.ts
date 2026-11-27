@@ -1,6 +1,6 @@
 /**
  * A sync run: the one place where stock is written and sales are imported. It is started
- * by Square's notices, by stock changes in Swell, by the sweep every five minutes, and by
+ * by Square's notices, by stock changes in Swell, by the hourly sweep, and by
  * the buttons in the dashboard, and only one run works at a time (see claim.ts).
  *
  * The work is cut into steps. A step that fails is repeated by the platform; a finished

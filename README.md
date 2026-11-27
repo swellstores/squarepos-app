@@ -66,7 +66,7 @@ Square variations without a SKU are not listed. Matching changes nothing in Squa
 | In Swell: a canceled order, a restocked return, received stock | An adjustment in Square: stock received |
 | In Swell: stock marked damaged or missing | An adjustment in Square: stock lost |
 
-- **How fast.** Square announces a change within seconds, and Swell records its own at once; the sync that follows takes a few seconds more. Every five minutes the app also compares all linked items, whether or not a change was announced, so a lost notice costs minutes, not stock.
+- **How fast.** Square announces a change within seconds, and Swell records its own at once; the sync that follows takes a few seconds more. Every hour the app also compares all linked items, whether or not a change was announced, so a lost notice delays a change by an hour at most, and loses no stock.
 - **The last unit sold on both sides at once** cannot be prevented by any sync. Both sides then show −1, and the item is listed under **Needs attention** as oversold until its stock is back to zero or more.
 - **An item that stops.** When an item can no longer be synced (its product was deleted, Square has no count for it any more, Square refuses the change), it stops and is listed under **Needs attention** with the reason, and the store's administrators get one e-mail. All other items go on. After correcting the cause, start the item again.
 - **Stop syncing** ends the sharing for the selected items. Nothing changes on either side.
@@ -134,12 +134,12 @@ The buttons start a run in the background; the lists show its result a few secon
 | What you see | Why, and what to do |
 | --- | --- |
 | E-mail "Square POS is not syncing" | Square refused the access token, or a location named in the settings does not exist. Correct it in the settings and press Test connection. Nothing is lost: once the connection works, the changes of each side since the last sync are passed to the other, and the sales made meanwhile are imported |
-| E-mail "Square's notices have stopped" | Square switches its notices off when they fail for a long time. Press Test connection to switch them on again. Meanwhile changes are found every five minutes |
+| E-mail "Square's notices have stopped" | Square switches its notices off when they fail for a long time. Press Test connection to switch them on again. Meanwhile changes are found every hour |
 | An item under Needs attention | The note says what stopped it. Correct the cause and start the item again |
 | A sale under Needs attention | The problem is on the sale. **Retry** after correcting the cause, or **Mark as resolved** after recording the sale by hand |
 | A sale under Needs attention: "Swell has no payment method "Square POS"" | The method was removed under Settings → Payments. Press Test connection, which adds it again, then **Retry** |
 | E-mail "Square POS is not syncing": "The sales import has no start time yet" | The settings were last saved before the app recorded the start time. Open the settings and save them once |
-| Stock differs between Square and Swell for a linked item | It should not for longer than five minutes. Choose **Sync now**. If the item is under Needs attention, see above |
+| Stock differs between Square and Swell for a linked item | It should not for longer than an hour. Choose **Sync now**. If the item is under Needs attention, see above |
 | Test connection: "Square did not accept the access token" | The token was replaced in Square, or **Square environment** does not match it: a sandbox token works only with Sandbox |
 
 ## Limits and known issues
@@ -190,7 +190,7 @@ The time the sales import was switched on is computed by the settings save that 
 | `settings/connection.json`, `inventory.json`, `sales.json` | The three settings groups, Test connection and the Actions menu |
 | `functions/square-events.ts` | Route: receives Square's notices, checks their signature, marks the items or asks for a sales search, starts a sync |
 | `functions/stock-changed.ts` | `product.stock_adjusted` → marks the item, starts a sync |
-| `functions/sweep.ts` | Cron, every five minutes: starts a sync that compares everything; once an hour checks that Square's notices are still on |
+| `functions/sweep.ts` | Cron, every hour: starts a sync that compares everything, and checks that Square's notices are still on |
 | `functions/sync.ts`, `functions/lib/run.ts` | Workflow: the only place where stock is written and sales are imported. Also runs the dashboard actions |
 | `functions/test-connection.ts`, `resolve-sale.ts` | The two actions that answer at once |
 | `functions/lib/merge.ts`, `stock.ts`, `match.ts` | Stock: the merge (pure), its execution, the SKU match |

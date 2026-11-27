@@ -7,15 +7,12 @@ import { SquareError, retrieveSubscription } from "./lib/square";
 import { readState, writeState } from "./lib/state";
 
 export const config: SwellConfig = {
-  description: "Every five minutes: compare the stock of every linked item and look for Square sales, whether or not a notice came",
-  cron: { schedule: "*/5 * * * *" },
+  description: "Every hour: compare the stock of every linked item and look for Square sales, whether or not a notice came",
+  cron: { schedule: "0 * * * *" },
 };
 
-/** Once an hour: Square switches a subscription off when its notices keep failing */
+/** Each sweep, so once an hour: Square switches a subscription off when its notices keep failing */
 async function checkNotices(req: SwellRequest, settings: Settings): Promise<void> {
-  if (new Date().getUTCMinutes() >= 5) {
-    return;
-  }
   const webhook = await readState(req.swell, "webhook");
   try {
     const subscription = webhook?.subscription_id ? await retrieveSubscription(squareApi(settings, Date.now() + 4000), webhook.subscription_id) : undefined;
@@ -24,8 +21,8 @@ async function checkNotices(req: SwellRequest, settings: Settings): Promise<void
         req.swell,
         "webhook",
         subscription
-          ? "Square has switched off its notices to this store, as it does when they fail for a long time. Changes are still found every five minutes. Press Test connection to switch the notices on again."
-          : "Square's notices to this store are not registered. Changes are still found every five minutes. Press Test connection to register them.",
+          ? "Square has switched off its notices to this store, as it does when they fail for a long time. Changes are still found every hour. Press Test connection to switch the notices on again."
+          : "Square's notices to this store are not registered. Changes are still found every hour. Press Test connection to register them.",
       );
     }
   } catch (err) {
