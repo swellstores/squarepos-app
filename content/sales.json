@@ -396,7 +396,7 @@
           },
           "modal": {
             "title": "Mark as resolved",
-            "description": "Use this after you recorded the sale in Swell by hand, or decided that no order is needed. The app will not import it and stops listing it under Needs attention.",
+            "description": "For a sale you recorded in Swell by hand, or that needs no order. The app will not import it and stops listing it under Needs attention.",
             "submit_label": "Mark as resolved"
           }
         }

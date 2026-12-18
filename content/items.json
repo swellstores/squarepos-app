@@ -174,7 +174,7 @@
           "loading_label": "Starting…",
           "modal": {
             "title": "Match products",
-            "description": "Reads the items of your Square catalog and looks for a Swell product or variant with the same SKU. Nothing is changed in Square, and no stock moves: the pairs are listed here, where you start them. Run it again after adding products or SKUs.",
+            "description": "Looks for a Swell product or variant with the same SKU as each Square item. Nothing is changed in Square, and no stock moves: the pairs are listed here, where you start them. Run it again after adding products or SKUs.",
             "submit_label": "Match"
           }
         },
@@ -193,7 +193,7 @@
           "loading_label": "Starting…",
           "modal": {
             "title": "Start syncing the selected items",
-            "description": "Starts the stock sync. This is the one time a side wins: the other side receives the difference as a single stock adjustment. From then on only changes travel, in both directions. Items that are not matched are left as they are.",
+            "description": "This is the one time a side wins: the other side receives the difference as a single stock adjustment. From then on only changes travel, in both directions. Items that are not matched are left as they are.",
             "submit_label": "Start",
             "fields": [
               {
@@ -320,7 +320,6 @@
           "label": "Start syncing",
           "function": "sync",
           "loading_label": "Starting…",
-          "hint": "Shares this item's stock between Square and Swell",
           "conditions": {
             "status": {
               "$in": [
@@ -331,7 +330,7 @@
           },
           "modal": {
             "title": "Start syncing this item",
-            "description": "Starts the stock sync. This is the one time a side wins: the other side receives the difference as a single stock adjustment. From then on only changes travel, in both directions.",
+            "description": "This is the one time a side wins: the other side receives the difference as a single stock adjustment. From then on only changes travel, in both directions.",
             "submit_label": "Start",
             "fields": [
               {
@@ -359,7 +358,7 @@
           "label": "Stop syncing",
           "function": "sync",
           "loading_label": "Stopping…",
-          "hint": "Stops sharing this item's stock. Nothing changes on either side",
+          "hint": "Nothing changes on either side",
           "conditions": {
             "status": {
               "$in": [
