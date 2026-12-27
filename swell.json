@@ -9,28 +9,28 @@
 	"repository_url": "https://github.com/swellstores/squarepos-app",
 	"images": [
 		{
-			"id": "one-stock",
-			"image_src": "assets/images/1-one-stock.png",
-			"title": "One stock for shop and store",
-			"description": "A sale, a delivery or a recount on either side reaches the other, usually within a minute."
+			"id": "cover",
+			"title": "Square POS for Swell",
+			"description": "Your shop and your online store share one stock count, and Square sales become paid orders in Swell.",
+			"image_src": "assets/images/1-cover.png"
+		},
+		{
+			"id": "how-it-works",
+			"title": "One sale, counted on both sides",
+			"description": "A sale in the shop comes off your Swell stock and becomes an order. An online order comes off your Square stock.",
+			"image_src": "assets/images/2-how-it-works.png"
 		},
 		{
 			"id": "sales-as-orders",
-			"image_src": "assets/images/2-sales-as-orders.png",
-			"title": "Till sales, paid orders in Swell",
-			"description": "Each sale completed in Square becomes an order with its lines, discounts, taxes and total, to the cent."
+			"title": "In-store sales become paid orders",
+			"description": "Square sales, numbered by receipt, have their own tab in the order list. Sales to customers Swell knows by email go on their account.",
+			"image_src": "assets/images/3-sales-as-orders.png"
 		},
 		{
-			"id": "nothing-lost",
-			"image_src": "assets/images/3-nothing-lost.png",
-			"title": "Nothing guessed, nothing lost",
-			"description": "A sale that cannot be imported is listed with the reason, and your administrators get one e-mail."
-		},
-		{
-			"id": "setup",
-			"image_src": "assets/images/4-setup.png",
-			"title": "Set up in minutes",
-			"description": "Paste your Square access token, match your products by SKU, and say which side has the right stock."
+			"id": "one-stock",
+			"title": "One stock count for shop and online",
+			"description": "See each linked item's count in Swell and in Square, and the last change that was passed on.",
+			"image_src": "assets/images/4-one-stock.png"
 		}
 	],
 	"permissions": [
